@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "name": "kuli-sufiyon",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/local.mjs",
+    "customer": "node scripts/local.mjs --customer",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node checks.mjs && node scripts/api-test.mjs && node scripts/local-test.mjs",
+    "pretest": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "version": "3.0.0"
+}

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кули Суфиён — квартиры у вокзала в Душанбе</title>
+<meta name="description" content="Жилой комплекс Кули Суфиён в Душанбе, 9 Вал. Планировки квартир 37,9–111,3 м², интерактивный 3D-тур и расчёт рассрочки.">
+<meta name="theme-color" content="#172d30">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="image" href="assets/evening.webp">
+<link rel="preload" as="font" href="assets/CormorantGaramond_400Regular.woff" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="residence.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header id="header">
+ <div class="wrap head">
+  <a href="#home" class="brand"><img width="48" height="48" src="assets/mark.svg" alt="">Кули Суфиён</a>
+  <nav id="nav">
+   <a href="#estate" data-l="3D-комплекс|Маҷмааи 3D"></a>
+   <a href="#project" data-l="О комплексе|Дар бораи маҷмаа"></a>
+   <a href="#plans" data-l="Планировки|Тарҳҳо"></a>
+   <a href="#finance" data-l="Рассрочка|Насия"></a>
+   <a href="#gallery" data-l="Галерея|Аксҳо"></a>
+   <a href="#contacts" data-l="Контакты|Тамос"></a>
+  </nav>
+  <div class="actions">
+   <div class="languages"><button data-lang="ru" aria-label="Русский" lang="ru">RU</button><span>/</span><button data-lang="tg" aria-label="Тоҷикӣ" lang="tg">TJ</button></div>
+   <a class="headPhone" href="tel:+992937309999" aria-label="+992 937 30 99 99"><i data-i="call"></i><span>+992 937 30 99 99</span></a>
+   <button class="headChat" data-openchat="start" data-a="Открыть чат с помощником|Кушодани суҳбат бо ёвар"><i data-i="message"></i></button>
+   <button id="menu" aria-controls="nav" aria-expanded="false" data-a="Меню|Меню"><i data-i="menu"></i></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="home" class="hero">
+  <div class="slides" id="slides" aria-hidden="true">
+   <img class="current" src="assets/evening.webp" fetchpriority="high" alt="">
+   <img src="assets/26.webp" alt="">
+   <img src="assets/21.webp" class="yard" alt="">
+   <img src="assets/17.webp" class="sky" alt="">
+  </div>
+  <div class="wrap heroInner">
+   <div class="intro">
+    <div class="location"><i data-i="pin"></i><span data-l="Душанбе, 9 Вал|Душанбе, 9 Вал"></span></div>
+    <h1>Кули Суфиён</h1>
+    <p data-l="Жилой комплекс у железнодорожного вокзала|Маҷмааи истиқоматӣ дар назди вокзали роҳи оҳан"></p>
+    <div class="heroBtns">
+     <a class="btn gold" href="#plans"><i data-i="plan"></i><span data-l="Выбрать квартиру|Интихоби хона"></span></a>
+     <button class="btn glass" id="heroTour"><i data-i="cube"></i><span data-l="3D-тур|Сайри 3D"></span></button>
+    </div>
+   </div>
+   <div class="heroFoot">
+    <div class="numbers">
+     <div><strong>18–22</strong><span data-l="Этажей|Ошёна"></span></div>
+     <div><strong>37,9–111,3 <small>м²</small></strong><span data-l="Площадь квартир|Масоҳати хонаҳо"></span></div>
+     <div><strong>0%</strong><span data-l="Рассрочка до 30 месяцев|Насия то 30 моҳ"></span></div>
+    </div>
+    <div class="sliderControls">
+     <button class="round" data-slide="-1" data-a="Предыдущий вид|Акси пешина"><i data-i="prev"></i></button>
+     <div class="counter"><span id="slideNo">01</span><div class="track"><b></b></div><span>04</span></div>
+     <button class="round" data-slide="1" data-a="Следующий вид|Акси навбатӣ"><i data-i="next"></i></button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="estate" class="wrap section">
+  <div class="kicker" data-l="Интерактивный макет|Макети интерактивӣ"></div>
+  <div class="rowTitle"><h2 data-l="Комплекс в 3D|Маҷмаа дар 3D"></h2><div class="tabs lightTabs"><button id="day" data-l="День|Рӯз"></button><button id="night" data-l="Ночь|Шаб"></button></div></div>
+  <div class="estateLayout">
+   <div class="stage3d">
+    <canvas id="district" data-a="Трёхмерный макет четырёх корпусов|Макети сеченакаи чор бино"></canvas>
+    <div class="orbitControls"><button id="left3" data-a="Повернуть влево|Ба чап гардонед"><i data-i="prev"></i></button><button id="home3" data-a="Все корпуса|Ҳамаи биноҳо"><i data-i="reset"></i></button><button id="right3" data-a="Повернуть вправо|Ба рост гардонед"><i data-i="next"></i></button></div>
+   </div>
+   <div class="estateTools">
+    <div class="kicker" data-l="Генплан|Нақшаи умумӣ"></div>
+    <h3 id="estateTitle"></h3><p class="muted" data-l="Вращайте макет и нажмите на корпус. Этаж можно выбрать прямо на фасаде.|Макетро гардонда биноро зер кунед. Ошёнаро аз рӯи намои бино интихоб кунед."></p>
+    <div id="towers"></div>
+    <div id="levelGroup" hidden><label for="level" data-l="Этаж|Ошёна"></label><div class="selectWrap"><select id="level"></select><i data-i="down"></i></div></div>
+    <p id="levelHint" aria-live="polite"></p>
+    <button class="btn gold" id="floorGo" data-l="К планировкам|Ба тарҳҳо"></button>
+    <button class="btn outline" id="viewGo" data-l="Вид из окна|Манзара аз тиреза"></button>
+   </div>
+  </div>
+  <p class="terms" data-l="Макет и этажность по корпусам примерные. Планы блоков А и Г основаны на чертежах. Для Б и В показаны примеры.|Макет ва шумораи ошёнаҳои ҳар бино тахминӣ аст. Тарҳҳои блокҳои А ва Г аз рӯи нақшаҳо сохта шудаанд. Барои Б ва В намунаҳо оварда шудаанд."></p>
+  <div class="jump"><a href="#finder" data-l="Подбор по бюджету|Интихоб аз рӯи буҷа"></a><a href="#outlook" data-l="Виды из окон|Манзара аз тирезаҳо"></a><a href="#neighborhood" data-l="Карта района|Харитаи маҳалла"></a><a href="#progress" data-l="Ход строительства|Рафти сохтмон"></a></div>
+ </section>
+ <section id="plans" class="wrap section">
+  <div class="kicker" data-l="Планировки|Тарҳҳои хонаҳо"></div>
+  <div class="rowTitle"><h2 data-l="Выберите квартиру|Хона интихоб кунед"></h2>
+   <div class="planActions"><div class="tabs blockTabs"><button data-block="A" data-letter="А" data-l="Блок А|Блоки А"></button><button data-block="B" data-letter="Б" data-l="Блок Б|Блоки Б">Б</button><button data-block="V" data-letter="В" data-l="Блок В|Блоки В">В</button><button data-block="G" data-letter="Г" data-l="Блок Г|Блоки Г"></button></div>
+    <button id="compareOpen" class="btn outline" aria-haspopup="dialog"><i data-i="compare"></i><span data-l="Сравнить|Муқоиса"></span><b id="compareCount" hidden></b></button></div>
+  </div>
+  <p class="muted planNote" data-l="Выберите площадь в списке. Нажмите на квартиру на плане, чтобы открыть 3D-тур.|Масоҳатро аз рӯйхат интихоб кунед. Барои сайри 3D ба хона дар тарҳ зер кунед."></p>
+  <div class="stockBar">
+   <div class="selectWrap"><select id="stockFloor" data-a="Этаж на плане|Ошёна дар тарҳ"></select><i data-i="down"></i></div>
+   <label class="check"><input type="checkbox" id="showDemo"><span data-l="Пример статусов|Намунаи ҳолатҳо"></span></label>
+   <div id="legend"></div>
+  </div>
+  <p id="stockNote" class="subtle"></p>
+  <div class="chooser">
+   <div class="listPane">
+    <div class="controlLabel" data-l="Количество комнат|Шумораи ҳуҷраҳо"></div>
+    <div class="roomFilters" id="filters"></div>
+    <div id="choiceList"></div>
+    <div class="compareHint"><i data-i="plus"></i><span data-l="Добавить к сравнению|Ба муқоиса илова кунед"></span></div>
+   </div>
+   <div class="mapPane">
+    <div class="mapBar"><span id="floorTitle"></span>
+      <div><button class="mapTour" data-tour="model" data-a="Открыть план в 3D|Кушодани тарҳи 3D"><i data-i="cube"></i>3D</button><a id="pdf" target="_blank" rel="noopener" data-a="Чертёж в PDF|Нақшаи PDF"><i data-i="file"></i> PDF</a>
+       <button id="expand" data-a="Увеличить план|Калон кардани тарҳ"><i data-i="expand"></i></button></div>
+    </div>
+    <div class="mapArea"><div id="floor"></div></div>
+    <div class="mapLegend" aria-live="polite">
+     <span id="pickHelp"><i data-i="plan"></i><span data-l="Квартира не выбрана|Хона интихоб нашудааст"></span></span>
+     <span id="pickInfo" hidden><em></em><span id="which"></span></span>
+     <button type="button" id="clearUnit" class="clearUnit" hidden><i data-i="reset"></i><span data-l="Сбросить выбор|Бекор кардани интихоб"></span></button>
+    </div>
+   </div>
+   <div class="selection" hidden>
+    <button class="modelThumb" data-tour="model" data-a="Открыть модель|Кушодани модел"><canvas id="mini"></canvas><span>3D</span></button>
+    <div class="picked"><small id="pickedLabel"></small><strong id="pickedArea"></strong></div>
+    <div class="sum"><small data-l="Стоимость квартиры|Нархи хона"></small><strong id="pickedPrice"></strong><small id="pickedDue"></small></div>
+    <div class="pickButtons">
+     <button class="btn outline" data-tour="model"><i data-i="cube"></i><span data-l="Смотреть в 3D|Дидан дар 3D"></span></button>
+     <button class="btn dark" data-openchat="estimate"><i data-i="message"></i><span data-l="Мой расчёт|Ҳисоби ман"></span></button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="project" class="about section">
+  <div class="wrap split">
+   <div class="art reveal"><img src="assets/21.webp" loading="lazy" alt="" class="courtyard"><img src="assets/17.webp" loading="lazy" alt="" class="aerial"></div>
+   <div class="aboutText">
+    <div class="kicker" data-l="О комплексе|Дар бораи маҷмаа"></div>
+    <h2 data-l="Четыре дома, один двор|Чор бино, як ҳавлӣ"></h2>
+    <p data-l="На двух гектарах рядом с вокзалом разместятся четыре жилых корпуса. Внизу — магазины и сервисы, на последних этажах — пентхаусы с видами на город.|Дар ду гектар замин дар наздикии вокзал чор бинои истиқоматӣ ҷойгир мешавад. Дар поён мағозаҳо ва марказҳои хизматрасонӣ, дар ошёнаҳои охир пентҳаусҳо бо манзараи шаҳр пешбинӣ шудаанд."></p>
+    <div class="accordions">
+     <details open><summary data-l="Двор и парковка|Ҳавлӣ ва таваққуфгоҳ"></summary><p data-l="Сад для прогулок, две детские площадки и спортивная площадка. Для автомобилей предусмотрен двухуровневый паркинг.|Боғ барои сайругашт, ду майдончаи кӯдакона ва як майдончаи варзишӣ. Барои мошинҳо таваққуфгоҳи дусатҳа пешбинӣ шудааст."></p></details>
+     <details><summary data-l="Архитектура и квартиры|Меъморӣ ва хонаҳо"></summary><p data-l="Стены из газоблока, алюминиевый фасад. В квартирах от двух до пяти окон, предусмотрены балконы и санузлы. Первые два этажа отведены под торговлю и услуги.|Деворҳо аз газоблок ва намои бино аз алюминий сохта мешаванд. Хонаҳо аз ду то панҷ тиреза доранд. Балконҳо ва ҳаммомҳо пешбинӣ шудаанд. Ду ошёнаи аввал барои савдо ва хизматрасонианд."></p></details>
+     <details><summary data-l="Лифты и инженерные системы|Лифтҳо ва низомҳои муҳандисӣ"></summary><p data-l="Два пассажирских лифта на 1 000 кг и один грузовой. Центральное отопление, постоянная подача воды на всех этажах, солнечные панели на крыше и резервный генератор на 12 часов.|Ду лифти мусофирбар бо иқтидори 1 000 кг ва як лифти боркаш. Гармидиҳии марказӣ, оби доимӣ дар ҳар ошёна, панелҳои офтобӣ дар бом ва генератори эҳтиётӣ барои 12 соат."></p></details>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="finder" class="wrap section">
+ <div class="kicker" data-l="Подбор квартиры|Интихоби хона"></div><h2 data-l="Что подходит под ваш бюджет?|Кадом хона ба буҷаи шумо мувофиқ аст?"></h2>
+ <form id="finderForm">
+  <label><span data-l="Бюджет, сомони|Буҷа, сомонӣ"></span><input type="number" name="budget" inputmode="numeric" min="0" placeholder="500 000"></label>
+  <label><span data-l="Доступно сразу|Маблағи дастрас"></span><input type="number" name="upfront" inputmode="numeric" min="0" placeholder="200 000"></label>
+  <label><span data-l="В месяц до|Ҳар моҳ то"></span><input type="number" name="monthly" inputmode="numeric" min="0" placeholder="8 000"></label>
+  <label><span data-l="Месяцев|Моҳ"></span><input type="number" min="1" max="30" value="30" name="months" required></label>
+  <label><span data-l="Комнат|Ҳуҷраҳо"></span><span class="selectWrap"><select name="rooms"><option value="0" data-l="Все|Ҳама"></option><option>1</option><option>2</option><option>3</option></select><i data-i="down"></i></span></label>
+  <button class="btn dark" data-l="Подобрать|Ҷустуҷӯ"></button>
+  <label class="check"><input type="checkbox" name="freeOnly"><span data-l="Только подтверждённые свободные|Танҳо хонаҳои озоди тасдиқшуда"></span></label>
+  <button type="reset" data-l="Сбросить|Аз нав"></button>
+ </form>
+ <p class="subtle" data-l="Пустые поля не ограничивают поиск. Без суммы взноса расчёт идёт от минимального. Поиск по планам А и Г без демонстрационных статусов.|Майдонҳои холӣ ҷустуҷӯро маҳдуд намекунанд. Бе маблағи пешпардохт аз ҳадди ақал ҳисоб мекунем. Ҷустуҷӯ дар блокҳои А ва Г бе ҳолатҳои намунавӣ."></p>
+ <div id="matches" aria-live="polite"></div></section>
+ <section id="finance" class="wrap section">
+  <div class="kicker" data-l="Условия покупки|Шартҳои харид"></div>
+  <h2 data-l="Расчёт рассрочки|Ҳисоби насия"></h2>
+  <div class="calculator">
+   <div class="params">
+    <div class="unitHeading"><label class="controlLabel" for="unit" data-l="Ваша квартира|Хонаи шумо"></label>
+    <button type="button" class="clearUnit" id="clearCalc" hidden><i data-i="reset"></i><span data-l="Сбросить выбор|Бекор кардани интихоб"></span></button></div>
+    <div class="selectWrap"><select id="unit"></select><i data-i="down"></i></div>
+    <div id="levelCalc" hidden><label class="controlLabel" for="calcFloor" data-l="Этаж|Ошёна"></label><div class="selectWrap"><select id="calcFloor"></select><i data-i="down"></i></div><p class="subtle" id="calcAvailability"></p></div>
+    <div id="instalments" hidden>
+     <div class="rangeRow"><label for="deposit" data-l="Первый взнос|Пешпардохт"></label><output id="depositValue" for="deposit"></output></div>
+     <input type="range" id="deposit" step="500">
+     <div class="rangeEnds"><span id="depMin"></span><span id="depMax"></span></div>
+     <div class="rangeRow"><label for="months" data-l="Срок рассрочки|Муҳлати насия"></label><output id="term" for="months"></output></div>
+     <input type="range" min="1" max="30" value="30" id="months">
+     <div class="rangeEnds"><span>1</span><span>30</span></div>
+    </div>
+    <p id="cashNote" hidden data-l="Эта квартира стоит меньше минимального взноса, для неё доступна только полная оплата.|Нархи ин хона аз пешпардохти ҳадди ақал камтар аст. Барои он танҳо пардохти пурра имкон дорад."></p>
+    <p id="saleTerms" class="terms" data-l="5 000 сомони за м². Рассрочка 0% до 30 месяцев при взносе от 30%, минимум 200 000 сомони. Точный график и наличие уточните в отделе продаж.|Нархи 1 м² — 5 000 сомонӣ. Насияи бефоиз то 30 моҳ бо пешпардохти на кам аз 30% ва на кам аз 200 000 сомонӣ. Ҷадвали дақиқ ва дастрасии хонаро аз шуъбаи фурӯш пурсед."></p>
+   </div>
+   <div class="result startCalc" id="startCalc">
+    <i data-i="plan"></i>
+    <h3 data-l="Ваш расчёт|Ҳисоби шумо"></h3>
+    <p data-l="Укажите квартиру в списке или на плане этажа, чтобы узнать её стоимость и условия оплаты.|Барои дидани нарх ва шартҳои пардохт аз рӯйхат ё тарҳи ошёна хонаеро интихоб кунед."></p>
+    <a href="#plans" class="btn gold"><span data-l="Выбрать на плане|Интихоб аз тарҳ"></span><i data-i="next"></i></a>
+   </div>
+   <div class="result" id="calcResult" hidden>
+    <div class="summaryLines" id="totals"></div>
+    <div class="resultTitle" id="payTitle"></div><div id="payment"></div>
+    <button type="button" id="offer" class="btn glass"><i data-i="file"></i><span data-l="Скачать расчёт в PDF|Боргирии ҳисоб дар PDF"></span></button><p id="offerError" role="alert"></p>
+    <button class="btn gold" data-openchat="lead"><i data-i="message"></i><span data-l="Оставить заявку|Дархост гузоштан"></span></button>
+   </div>
+  </div>
+ </section>
+ <section id="outlook" class="section wrap"><div class="kicker" data-l="Панорама Душанбе|Манзараи Душанбе"></div>
+ <div class="rowTitle"><h2 data-l="Вид из окна|Манзара аз тиреза"></h2><div class="tabs viewTabs">
+ <button data-view="0" data-l="3 этаж|Ошёнаи 3"></button><button data-view="1" data-l="10 этаж|Ошёнаи 10"></button><button data-view="2" data-l="17 этаж|Ошёнаи 17"></button></div></div>
+ <div id="viewFrame"><div class="viewPhoto"></div><div class="viewPhoto"></div><div class="viewPhoto"></div><div class="viewCaption"><i data-i="drag"></i><span data-l="Проведите для обзора|Барои дидан лағжонед"></span></div></div>
+ <p class="terms" data-l="Художественные панорамы для сравнения высоты. Реальный вид зависит от этажа и стороны дома.|Манзараҳои намунавӣ барои муқоисаи баландӣ. Намуди воқеӣ аз ошёна ва тарафи бино вобаста аст."></p></section>
+ <section id="neighborhood" class="wrap section"><div class="kicker" data-l="Душанбе · 9 Вал|Душанбе · 9 Вал"></div>
+ <h2 data-l="Рядом с домом|Наздики хона"></h2>
+ <div class="placeLayout"><div id="zone"><svg viewBox="0 0 700 490" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="streets" width="94" height="78" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)"><rect x="6" y="6" width="84" height="68" rx="9" fill="#e1e4db"/><rect x="14" y="15" width="39" height="33" rx="4" fill="#d5dacf"/><rect x="58" y="16" width="22" height="49" rx="4" fill="#d5dacf"/></pattern></defs><rect width="700" height="490" fill="url(#streets)"/><path d="M482 385L650 358 639 478 475 497Z M18 52L134 28 136 88 29 110Z" fill="#b7d2b3"/><path d="M0 308 700 201 M369 0 330 349" stroke="#fff" stroke-width="24" fill="none"/><path d="M0 435L700 317" stroke="#9eacaa" stroke-width="13" stroke-dasharray="2 5"/><path d="M0 431L700 313 M0 439L700 321" stroke="#94a4a1" stroke-width="2"/></svg><div id="pins"></div></div>
+ <div><div id="nearby"></div><p id="placeAddress"></p><a id="goMap" class="btn dark" target="_blank" rel="noopener noreferrer" data-l="Открыть на карте|Кушодан дар харита"></a></div></div>
+ <p class="terms" data-l="Схема района. Ориентир — вокзал Душанбе-1. Точную точку строительства сообщит отдел продаж.|Нақшаи маҳалла. Нишона — вокзали Душанбе-1. Ҷойи дақиқи сохтмонро аз шуъбаи фурӯш пурсед."></p></section>
+ <section id="progress" class="wrap section"><div class="kicker" data-l="Дневник проекта|Рӯзномаи лоиҳа"></div><h2 data-l="Ход строительства|Рафти сохтмон"></h2><div id="reports"></div></section>
+ <section id="gallery" class="gallery section">
+  <div class="wrap">
+   <div class="kicker" data-l="Галерея|Аксҳо"></div>
+   <div class="rowTitle"><h2 data-l="Ракурсы комплекса|Намудҳои маҷмаа"></h2>
+   <button class="btn outline" data-tour="inside"><i data-i="cube"></i><span data-l="Тур по квартире|Сайри хона"></span></button></div>
+   <div id="images" class="reveal"></div>
+   <p class="terms" data-l="Изображения и 3D-модели иллюстративны. Фасады, виды и оформление квартир могут отличаться от представленных.|Тасвирҳо ва моделҳои 3D намунавӣ мебошанд. Намои бино, манзара ва ороиши хонаҳо метавонанд фарқ кунанд."></p>
+  </div>
+ </section>
+ <footer id="contacts">
+  <div class="wrap">
+   <div class="kicker" data-l="Отдел продаж|Шуъбаи фурӯш"></div>
+   <div class="footCall"><a href="tel:+992937309999">+992 937 30 99 99</a>
+   <button class="btn gold" data-openchat="contact"><i data-i="message"></i><span data-l="Связаться с менеджером|Тамос бо менеҷер"></span></button></div>
+   <p class="place"><i data-i="pin"></i><span data-l="Душанбе, 9 Вал, рядом с железнодорожным вокзалом|Душанбе, 9 Вал, назди вокзали роҳи оҳан"></span></p>
+   <button class="btn glass" id="openAdmin" hidden data-l="Управление и CRM|Идоракунӣ ва CRM"></button>
+   <div class="footBase"><a href="#home" class="brand"><img src="assets/mark.svg" alt="" width="44" height="44">Кули Суфиён</a><span data-l="Застройщик «Кули Суфиён»|Ширкати сохтмонии «Кули Суфиён»"></span><a href="#plans" data-l="Выбрать квартиру|Интихоби хона"></a></div>
+  </div>
+ </footer>
+</main>
+<div id="hoverCard" hidden><canvas id="hoverModel"></canvas><div id="hoverTitle"></div><small id="hoverPrice"></small></div>
+<div id="assistant">
+ <button id="notice" hidden></button>
+ <button id="launcher" data-openchat="start" data-a="Открыть чат с помощником|Кушодани суҳбат бо ёвар"><i data-i="message"></i></button>
+</div>
+<dialog id="office" aria-labelledby="officeName"><div class="tourHead"><h3 id="officeName" data-l="Управление и CRM|Идоракунӣ ва CRM"></h3><button class="iconBtn" data-close data-a="Закрыть|Пӯшидан"><i data-i="close"></i></button></div><div id="officeTabs"></div><div id="officeNote" role="status"></div><div id="officeBody"></div></dialog>
+<dialog id="comparison" aria-labelledby="compareTitle">
+ <div class="tourHead">
+  <h3 id="compareTitle" data-l="Сравнение квартир|Муқоисаи хонаҳо"></h3>
+  <button class="iconBtn" data-close data-a="Закрыть|Пӯшидан"><i data-i="close"></i></button>
+ </div>
+ <div class="compareBody">
+  <div class="compareControls">
+   <div class="selectWrap" id="addChoice"><select id="addToCompare" data-a="Добавить квартиру|Илова кардани хона"></select><i data-i="down"></i></div>
+   <p id="compareLimit" hidden data-l="Выбраны три квартиры. Удалите одну, чтобы добавить другую.|Се хона интихоб шуд. Барои илова кардани хонаи дигар якеро хориҷ кунед."></p>
+   <div id="compareTime" hidden>
+    <div><label for="compareMonths" data-l="Срок рассрочки|Муҳлати насия"></label><output for="compareMonths" id="compareTerm"></output></div>
+    <input type="range" min="1" max="30" id="compareMonths" value="30">
+   </div>
+  </div>
+  <p class="muted" id="compareNote"></p>
+  <div id="compareTable"></div>
+ </div>
+</dialog>
+<dialog id="chat" aria-labelledby="botName">
+ <div class="chatHead"><span class="avatar"><i data-i="message"></i></span><div><strong id="botName" data-l="Помощник|Ёвар"></strong><small>Кули Суфиён</small></div>
+ <button class="iconBtn" id="clear" data-a="Начать заново|Аз нав оғоз кардан"><i data-i="reset"></i></button>
+ <button class="iconBtn" data-close data-a="Закрыть|Пӯшидан"><i data-i="close"></i></button></div>
+ <label class="check" id="aiMode" hidden><input type="checkbox" id="useAI"><span data-l="ИИ OpenAI · без личных данных|Зеҳни сунъии OpenAI · бе маълумоти шахсӣ"></span></label>
+ <div class="thread" role="log" aria-live="polite"></div>
+ <form id="talk"><input id="query" autocomplete="off" maxlength="320" data-p="Напишите вопрос…|Савол нависед…"><button class="iconBtn" data-a="Отправить|Фиристодан"><i data-i="send"></i></button></form>
+</dialog>
+<dialog id="tour" aria-labelledby="tourTitle">
+ <div class="tourHead"><div><small id="tourBlock"></small><h3 id="tourTitle"></h3></div><button class="iconBtn" data-close data-a="Закрыть|Пӯшидан"><i data-i="close"></i></button></div>
+ <div class="scene">
+  <canvas id="scene" tabindex="0" data-a="Вращайте мышью, пальцем или клавишами со стрелками|Бо муш, ангушт ё тугмаҳои самт тоб диҳед"></canvas>
+  <div id="tourTabs"></div>
+  <div class="sceneTools">
+   <button class="iconBtn" id="spin" data-a="Автовращение|Чархиши худкор"><i data-i="spin"></i></button>
+   <button class="iconBtn" id="plus" data-a="Приблизить|Наздик кардан"><i data-i="plus"></i></button>
+   <button class="iconBtn" id="minus" data-a="Отдалить|Дур кардан"><i data-i="minus"></i></button>
+   <button class="iconBtn" id="reset" data-a="Начальный ракурс|Намуди аввал"><i data-i="reset"></i></button>
+  </div>
+  <div class="tourHelp"><i data-i="drag"></i><span data-l="Потяните для обзора|Барои дидан тоб диҳед"></span></div>
+ </div>
+ <div class="tourBar"><div><strong id="tourPrice"></strong><small id="tourDesc"></small></div>
+ <a id="tourPick" hidden href="#plans" class="btn gold"><i data-i="plan"></i><span data-l="Выбрать квартиру|Интихоби хона"></span></a><button class="btn gold" data-openchat="estimate"><i data-i="message"></i><span data-l="Расчёт и заявка|Ҳисоб ва дархост"></span></button></div>
+</dialog>
+<dialog id="enlarged"><div class="tourHead"><strong id="bigTitle"></strong><button class="iconBtn" data-close data-a="Закрыть|Пӯшидан"><i data-i="close"></i></button></div><div id="bigPlan"></div></dialog>
+<dialog id="lightbox">
+ <button class="iconBtn" data-close data-a="Закрыть|Пӯшидан"><i data-i="close"></i></button>
+ <button class="round" data-photo="-1" data-a="Назад|Қафо"><i data-i="prev"></i></button>
+ <div id="fullPhoto"></div>
+ <button class="round" data-photo="1" data-a="Далее|Баъдӣ"><i data-i="next"></i></button>
+</dialog>
+<noscript>Кули Суфиён · Душанбе · +992 937 30 99 99. Для интерактивного плана включите JavaScript.</noscript>
+</body></html>

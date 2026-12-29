@@ -1,0 +1,197 @@
+:root{--moss:#106947;--rule:#d5ddd8}
+button:disabled{opacity:.55;cursor:default}
+@media(min-width:1081px){nav{gap:clamp(12px,1.45vw,30px);font-size:clamp(.78rem,1.08vw,1rem)}.head{gap:10px}}
+@media(min-width:1081px) and (max-width:1200px){.actions{gap:13px}.head .brand{font-size:1.35rem}.head .brand img{width:36px}.headPhone{font-size:.8rem}}
+#estate,#finder,#neighborhood,#progress,#outlook{padding-block:clamp(55px,5.8vw,102px)}
+#estate .rowTitle,#outlook .rowTitle{flex-direction:row;align-items:center}
+#estate h2,#outlook h2,#neighborhood h2,#finder h2,#progress h2{font-size:clamp(2.7rem,4.85vw,5.4rem)}
+.estateLayout,.placeLayout,#reports{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);border-radius:26px;overflow:hidden}
+.estateLayout{background:#f5f1e9;transition:background .7s,color .7s}
+.stage3d{position:relative;min-height:clamp(545px,43vw,705px);overflow:hidden}
+#district{width:100%;height:100%;position:absolute;inset:0;display:block}
+.orbitControls,.jump,#towers,.stockBar,#legend,#legend span,.check,.reportTabs,.viewCaption,#officeTabs,.unitLabels,.statusList button,.crmSearch{display:flex;align-items:center;gap:10px}
+.orbitControls{position:absolute;left:22px;bottom:22px;background:#ffffffe6;border:1px solid #fff7;border-radius:40px;box-shadow:0 6px 26px #0c282412;gap:0;padding:4px;color:var(--ink)}
+.orbitControls button{width:40px;height:38px;display:grid;place-items:center;border-radius:50%}
+.orbitControls button:hover{background:#e5ebe6}
+.estateTools{padding:clamp(26px,3vw,54px);align-self:center}
+.estateTools h3,.reportBody h3{font-family:var(--display);font-size:clamp(2.15rem,2.95vw,3.5rem);line-height:1.08;font-weight:400;letter-spacing:-.03em}
+.estateTools p,.reportBody>p{margin-block:16px;line-height:1.52}
+.estateTools .btn,#goMap{width:100%}
+.estateTools .outline{margin-top:12px}
+.estateTools select{color:var(--ink)}
+#towers{margin-block:20px}
+#towers button{width:48px;height:48px;border-radius:50%;border:1px solid #92a8a3}
+#towers button[aria-pressed=true],#towers button:hover{background:var(--ink);color:white}
+#levelHint{font-size:.92rem}
+#estate.isNight .estateLayout{background:#112237;color:white}
+#estate.isNight .muted{color:#c7d2df}
+#estate.isNight .estateTools .outline{color:white}
+#estate.isNight .estateTools .kicker{color:var(--gold)}
+#estate.isNight .selectWrap i{color:var(--ink)}
+#estate.isNight #towers button{color:white}
+#estate.isNight #towers button:hover{background:#32465d}
+#estate.isNight #towers button[aria-pressed=true]{color:var(--ink);background:var(--gold)}
+.jump{gap:12px 26px;flex-wrap:wrap;margin-top:22px}
+.jump a,.statusList button,.reportTabs button{border-bottom:1px solid #b4bdb5;padding:6px 0;font-size:.93rem}
+.jump a:hover,.statusList button:hover,#placeAddress a:hover{color:var(--green)}
+.subtle,#compareNote{font-size:.91rem;line-height:1.55;color:var(--mid)}
+.stockBar{flex-wrap:wrap;gap:14px 24px;margin:22px 0 12px}
+.stockBar .selectWrap,#finderForm .selectWrap,.crmSearch .selectWrap{margin-top:0;display:block}
+.stockBar select{padding:11px 42px 11px 15px;font-size:.94rem}
+.stockBar .selectWrap i{right:12px}
+#legend{gap:10px 15px;flex-wrap:wrap;font-size:.87rem;color:#435851}
+#legend span{gap:7px}
+.swatch{width:10px;height:10px;display:inline-block;background:#ccd1d0;flex:none;border-radius:50%}
+.swatch.free{background:#229b64}.swatch.reserved{background:#e2a527}.swatch.sold{background:#cb6056}
+#stockNote{margin-bottom:17px}
+.check{cursor:pointer;font-size:.92rem;line-height:1.4;gap:8px}
+.check input{margin:0;width:17px;height:17px;flex:none;accent-color:var(--green)}
+.drawing g[data-status=free]:not(.on) .areaFill{fill:#3fcd883e;stroke:#239c66}
+.drawing g[data-status=reserved] .areaFill{fill:#efb4366b;stroke:#d49513}
+.drawing g[data-status=sold] .areaFill{fill:#e0695670;stroke:#b85148}
+.drawing g[data-status=sold].on rect{fill:#9c3c38;stroke:#8b352f}
+.drawing g[data-status=reserved].on rect{fill:#916316;stroke:#815917}
+.drawing g.on .areaFill{stroke-width:5}
+.drawing g:not(.on):hover .areaFill{stroke-width:5}
+#finderForm{margin:32px 0 18px;display:grid;grid-template-columns:repeat(3,1.1fr) .64fr .75fr auto;gap:19px 14px;align-items:end}
+#finderForm label:not(.check),#officeBody label{display:flex;flex-direction:column;min-width:0;font-size:.92rem;gap:10px}
+#finderForm input:not([type=checkbox]),#finderForm select,#officeBody input,#officeBody select,#officeBody textarea{border-radius:12px;border:1px solid #a9b5b0;padding:13px 14px;min-height:50px;width:100%;font-size:1rem;background:#fff;box-sizing:border-box;min-width:0}
+#finderForm select,#officeBody select{padding-right:38px}
+#finderForm .check{grid-column:1/-2;align-self:center}
+#finderForm [type=reset]{padding:5px;color:var(--mid);font-size:.92rem}
+#matches:not(:empty){margin-top:24px}
+#matches p{padding:14px 20px;border-radius:16px;background:var(--sand)}
+.matchRow{padding:20px;display:grid;width:100%;text-align:left;grid-template-columns:1.15fr 1fr 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--rule)}
+.matchRow small{margin-top:7px;display:block;color:var(--mid);font-size:.88rem}
+.matchRow b{color:var(--moss)}
+.matchRow:hover{background:#f2f9f6}
+.chooseMatch{background:var(--ink);padding:10px 18px;border-radius:40px;color:white;font-size:.92rem;text-align:center}
+#levelCalc{margin-top:20px}#calcAvailability{margin-top:8px}
+#offer{margin-bottom:12px}
+#offerError{font-size:.84rem}
+#viewFrame{margin-top:34px;position:relative;aspect-ratio:2.8;overflow:hidden;border-radius:24px;background:var(--sand);cursor:grab;touch-action:pan-y;isolation:isolate}
+#viewFrame:active{cursor:grabbing}
+.viewPhoto{position:absolute;inset:0;background:url(assets/outlook.webp) no-repeat;background-size:130% auto;background-position:var(--pan,50%) 1%;transition:opacity .95s ease;opacity:0}
+.viewPhoto:nth-child(2){background-position-y:50%}
+.viewPhoto:nth-child(3){background-position-y:99%}
+.viewPhoto.current{opacity:1}
+.viewCaption{position:absolute;left:50%;bottom:21px;transform:translateX(-50%);backdrop-filter:blur(16px);color:white;background:#1028269c;border-radius:24px;padding:11px 18px;pointer-events:none;white-space:nowrap;font-size:.9rem}
+.viewTabs button{padding:12px 18px}
+.placeLayout{grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,68px);border-radius:0}
+#zone{position:relative;background:#f4f4ea;border-radius:22px;overflow:hidden;min-height:430px}
+#zone>svg,#pins{position:absolute;width:100%;height:100%;inset:0}
+#pins button,#nearby b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:#fff;color:var(--ink);font-weight:700}
+#pins button{position:absolute;transform:translate(-50%,-50%);background:#173d36;color:white;box-shadow:0 2px 12px #11342d36;border:2px solid #fff}
+#pins button.on,#nearby button.on b{background:var(--gold);color:var(--ink)}
+#pins button.on{z-index:1;box-shadow:0 0 0 7px #dda95548,0 6px 18px #182f2d40}
+#nearby button{display:flex;align-items:center;gap:14px;width:100%;padding:9px 0;border-bottom:1px solid var(--line);text-align:left}
+#nearby button.on{font-weight:700}
+#nearby b{background:#eff2ee;font-size:.88rem}
+#placeAddress{margin:17px 0;color:var(--mid)}
+#placeAddress a{text-decoration:underline}
+#reports{grid-template-columns:1.1fr 1fr;background:var(--sand);min-height:380px}
+.reportBody{align-self:center;padding:clamp(25px,4vw,62px)}
+.reportBody progress{accent-color:var(--moss);width:100%;margin-top:18px}
+.reportBody>p{overflow-wrap:anywhere;white-space:pre-line}
+.reportMedia{position:relative}
+.reportMedia img,.reportMedia video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.reportMedia video{object-fit:contain;background:#132827}
+.reportMedia span{position:absolute;left:18px;bottom:18px;background:#132827ba;color:white;border-radius:36px;font-size:.85rem;padding:8px 15px}
+.reportTabs{gap:7px 14px;flex-wrap:wrap}
+.reportTabs button[aria-pressed=true]{color:#086441;border-color:#086441;font-weight:bold}
+#openAdmin{margin-top:22px;font-size:.94rem;min-height:44px}
+#office{width:930px;overflow:auto;max-height:91dvh}
+#office .tourHead{background:var(--ink);color:#fff;position:sticky;top:0;z-index:3;padding:13px 30px}
+#officeTabs{overflow:auto;background:#f1f3ef;padding:13px 28px}
+#officeTabs button{padding:10px 16px;border-radius:25px}
+#officeTabs button[aria-pressed=true]{background:var(--ink);color:white}
+#officeNote{color:var(--green);padding:16px 30px 0}
+#officeNote.error{color:#af4538}
+#officeBody{padding:18px 30px 34px}
+#officeBody form:not(#rateEdit){display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;align-items:end}
+#officeBody h3{margin-bottom:12px}
+#officeBody .selectWrap{margin-top:0}
+#officeBody .selectWrap i{font-size:22px;top:9px}
+#officeBody input[type=file]{font-size:.85rem}
+#officeBody textarea{resize:vertical;min-height:75px}
+#officeBody #stockEdit{grid-template-columns:2.3fr .85fr;align-items:end}
+#rateEdit{display:flex;align-items:end;gap:16px;margin-bottom:24px}
+.crmSearch{display:grid;grid-template-columns:1.2fr 1fr;margin-bottom:16px}
+#leadList{margin-top:22px}
+#leadList form{background:var(--sand);padding:22px;border-radius:17px}
+#leadList p,#leadList small{font-size:.9rem}
+#leadList a{color:var(--green);white-space:nowrap}
+.statusList{margin-top:26px}
+.statusList button{padding:12px 0;text-align:left}
+.statusList>div{padding:14px 0;overflow-wrap:anywhere}
+.statusList>div button{color:#ac493c}
+#chat .check{font-size:.82rem;margin:12px 0}
+#chat #aiMode{padding:0 18px}
+#chat .sendLead{font-size:.91rem;min-height:44px;padding:8px 14px;white-space:normal;width:100%;margin-bottom:12px}
+@media(max-width:1100px){
+ .estateLayout{grid-template-columns:minmax(0,1.5fr) minmax(306px,1fr)}
+ .estateTools{padding:25px}
+ .planActions{gap:8px}
+ .blockTabs button{padding-inline:14px}
+ #finderForm{grid-template-columns:repeat(3,1fr)}
+ .placeLayout{grid-template-columns:1.1fr 1fr}
+}
+@media(max-width:940px){
+ #plans>.rowTitle{flex-direction:column;align-items:start}
+ .planActions{justify-content:space-between;width:100%}
+ .estateLayout{grid-template-columns:100%}
+ .stage3d{min-height:0;height:clamp(350px,70vw,510px)}
+ .estateTools{padding:26px}
+ #estate .rowTitle,#outlook .rowTitle{flex-wrap:wrap;gap:16px;flex-direction:row}
+ .estateLayout,.placeLayout,#reports{margin-top:22px}
+ #reports{grid-template-columns:1fr}
+ .reportMedia{aspect-ratio:1.75}
+ #viewFrame{aspect-ratio:1.55}
+ .viewPhoto{background-size:auto 306%}
+ .viewPhoto:first-child{background-position-y:.25%}
+ .viewPhoto:nth-child(3){background-position-y:99.75%}
+}
+@media(max-width:720px){
+ #estate,#finder,#neighborhood,#progress,#outlook{padding-block:42px}
+ #estate h2,#outlook h2,#neighborhood h2,#finder h2,#progress h2{font-size:2.5rem}
+ .estateTools .kicker{display:none}
+ .stage3d{height:clamp(342px,95vw,480px)}
+ .orbitControls{left:13px;bottom:10px}
+ .estateTools h3,.reportBody h3{font-size:1.95rem}
+ .estateTools .btn{min-height:46px}
+ #towers{margin:14px 0}
+ .jump{gap:6px 15px;font-size:.85rem}
+ #finderForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+ #finderForm .btn{padding:0 12px;min-height:50px}
+ #finderForm label:not(.check){font-size:.85rem}
+ #finderForm .check{grid-column:1/-1}
+ #finderForm button[type=reset]{text-align:left}
+ .matchRow{grid-template-columns:1fr 1fr;font-size:.86rem;padding:15px 3px;gap:11px}
+ .matchRow small{font-size:.76rem}
+ .matchRow b{font-size:.82rem}
+ .placeLayout{grid-template-columns:1fr}
+ #zone{min-height:318px}
+ #pins button{width:30px;height:30px;font-size:.8rem}
+ .reportMedia{aspect-ratio:1.4}
+ .viewTabs button{font-size:.88rem;padding-inline:15px}
+ #viewFrame{aspect-ratio:1.14;border-radius:18px;margin-top:18px}
+ .viewCaption{font-size:.8rem;bottom:13px}
+ .stockBar{gap:12px;margin:15px 0 10px}
+ .stockBar .check{font-size:.84rem}
+ #legend{gap:8px 12px}
+ #legend span{font-size:.76rem}
+ #stockNote{font-size:.82rem}
+ .blockTabs button{padding-inline:10px}
+ #compareOpen{padding-inline:11px}
+ .blockTabs button[data-block]{font-size:0;min-width:36px;padding:11px 7px}
+ .blockTabs button[data-block]::after{content:attr(data-letter);font-size:.93rem}
+ #office .tourHead,#officeTabs,#officeBody{padding:10px 14px}
+ #officeBody{padding-bottom:24px}
+ #officeNote{padding:12px 14px 0}
+ #officeTabs{gap:3px}
+ #officeTabs button{padding:10px;font-size:.88rem}
+ #officeBody form:not(#rateEdit),#officeBody #stockEdit,.crmSearch{grid-template-columns:1fr;gap:12px}
+ #rateEdit{display:grid;gap:14px}
+}
+@media(max-width:365px){.blockTabs button[data-block]{min-width:32px;padding:10px 5px}#compareOpen{padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){.viewPhoto{transition:none}}
